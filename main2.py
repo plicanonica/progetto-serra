@@ -35,7 +35,7 @@ def casa():
 def aggiungi_lettura():
         dati_risposta = request.get_json()
         if not dati_risposta or "temp" not in dati_risposta or "hum" not in dati_risposta:
-            return {"errore":"servono tutti i campi"}, 400
+            return {"errore":"servono tutti i campi, mi raccomando."}, 400
         with Session(engine) as session:
             nuova_lettura = Letture(dati_risposta["temp"], dati_risposta["hum"], stato_motore)
             print("aggiunta della nuova lettura:")
