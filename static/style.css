@@ -1,0 +1,19 @@
+body {
+    font-family: Helvetica;
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #feefe5;
+    }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: green;
+    }
+th, td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+th {
+    background: #feefe5;
+}

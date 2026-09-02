@@ -1,0 +1,33 @@
+<!--modificato-->
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitoraggio serra</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>Ultime letture da sensore DHT11:</h1>
+    <!--se sono presenti letture (lista):-->
+    {% if lista_ultime_letture %}
+    <table>
+        <tr>
+            <th>Data/Ora</th>
+            <th>Temperatura (°C)</th>
+            <th>Umidità (%)</th>
+            <th>stato pompa</th>
+        </tr>
+        {% for lettura in lista_ultime_letture %}
+        <tr>
+            <td>{{ lettura.timestamp.strftime("%d/%m/%Y %H:%M:%S") }}</td>
+            <td>{{ lettura.temperatura }}</td>
+            <td>{{ lettura.umidita }}</td>
+            <td>{{ lettura.statoMotore }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Nessuna lettura ancora registrata.</p>
+    {% endif %}
