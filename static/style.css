@@ -7,7 +7,7 @@ body {
 table {
     width: 100%;
     border-collapse: collapse;
-    color: green;
+    color: cadetblue;
     }
 th, td {
     padding: 8px;
@@ -16,4 +16,31 @@ th, td {
 }
 th {
     background: #feefe5;
+}
+#bottone1 {
+    padding: 12px 24px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transform: translate(50px, 20px);
+}
+#bottone1:hover {
+    background-color: blue;
+}
+
+#bottone2 {
+    padding: 12px 25px;
+    background-color: blueviolet;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transform: translate(150px, -20px);
+}
+#bottone2:hover {
+    background-color: violet;
 }

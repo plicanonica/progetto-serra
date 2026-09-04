@@ -11,31 +11,58 @@ import time
 import requests
 
 #librerie sono unicamente disponibili su rpi4, non da pc di sviluppo.
+
 #import adafruit_dht
-import board
-from dht11 import leggi_dht11
-from schermo import *
+#import board
+#from dht11 import leggi_dht11
+#from schermo import *
 
 #CREO applicazione web:
 app = Flask(__name__) #__name__ è una convenzione che dice a Flask dove# si trovano i file nel progetto.
 engine = create_engine('sqlite:///Risorse/dati.db', echo = False)
 #URL = "http://192.168.1.145:5000/letture"
 stato_motore = 0 # tratto da qui la variabile in modo provvisiorio
+limite_letture = 5
 
-@app.route("/", methods=["GET"])
+def irriga():
+    print("irrigazione eseguita")
+    return "irrigazione"
+
+def illumina():
+    print("illuminazione eseguita")
+    return "illuminazione"
+
+@app.route("/", methods=["GET","POST"])
 def casa():
+    messaggio_luci = None
+    messaggio_irr = None
     with Session(engine) as session:
-        domanda = select(Letture).order_by(desc(Letture.timestamp)).limit(10)
+        domanda = select(Letture).order_by(desc(Letture.timestamp)).limit(limite_letture)
         ultime_letture= session.execute(domanda).scalars().all()
-        session.commit()
-        print(ultime_letture)
-    return render_template("index2.html", lista_ultime_letture=ultime_letture)
+        #print(ultime_letture)
+
+        if request.method == "POST":
+            if "bottone1" in request.form:
+                messaggio_irr = irriga()
+                stato_motore = 1
+            elif "bottone2" in request.form:
+                messaggio_luci = illumina()
+        else:
+            messaggio_luci = None
+            messaggio_irr = None
+            stato_motore = 0
+
+        return render_template("index2.html",
+                               lista_ultime_letture=ultime_letture,
+                               messaggio_irr=messaggio_irr,
+                               messaggio_luci = messaggio_luci
+                               )
 
 @app.route("/letture", methods=["POST"])
 def aggiungi_lettura():
         dati_risposta = request.get_json()
         if not dati_risposta or "temp" not in dati_risposta or "hum" not in dati_risposta:
-            return {"errore":"servono tutti i campi, mi raccomando."}, 400
+            return {"errore":"servono tutti i campi, mi raccomando :)."}, 400
         with Session(engine) as session:
             nuova_lettura = Letture(dati_risposta["temp"], dati_risposta["hum"], stato_motore)
             print("aggiunta della nuova lettura:")
