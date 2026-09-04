@@ -1,4 +1,4 @@
-#ultima modifica: 29/08/26 --in serata.
+#ultima modifica: 4/09/26 --notte
 
 #libreria per web app
 from flask import Flask, render_template, request, jsonify
