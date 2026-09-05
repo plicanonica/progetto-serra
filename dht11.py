@@ -1,4 +1,4 @@
-#questa è la funzione di lettura del sensore DHT11 che deve essere implementata dentro a main.py
+#questa è la funzione di lettura del sensore DHT11 che deve essere implementata dentro a main3.py
 def leggi_dht11(dht):
     """Legge temperatura e umidità da un sensore DHT11 già inizializzato. Ritorna (temperature, humidity), None in caso di errore."""
     temperature = None
