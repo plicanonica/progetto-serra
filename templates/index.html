@@ -41,15 +41,14 @@
 
     {% if messaggio_irr %}
         <p style="color: green ; font-weight: bold">irrigazione on</p>
-        <p style="color: darkorange ; font-weight: bold">luci off</p>
-
-    {% elif messaggio_luci %}
-        <p style="color: darkorange ; font-weight: bold">irrigazione off</p>
-        <p style="color: green ; font-weight: bold">luci on</p>
-
     {% else %}
         <p style="color: darkorange ; font-weight: bold">irrigazione off</p>
-        <p style="color: darkorange; font-weight: bold">luci off</p>
+    {% endif %}
+
+    {% if messaggio_luci %}
+        <p style="color: green ; font-weight: bold">luci on</p>
+    {% else %}
+        <p style="color: darkorange ; font-weight: bold">luci off</p>
     {% endif %}
 
 </body>

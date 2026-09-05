@@ -20,22 +20,29 @@ import requests
 #CREO applicazione web:
 app = Flask(__name__) #__name__ è una convenzione che dice a Flask dove# si trovano i file nel progetto.
 engine = create_engine('sqlite:///Risorse/dati.db', echo = False)
-#URL = "http://192.168.1.145:5000/letture"
-stato_motore = 0 # tratto da qui la variabile in modo provvisiorio
+
+#tratto le variabili di stato in modo provvisiorio (dizionario in vita finché server attivo)
+stato_serra = {
+    "stato_motore": False,
+    "stato_luci": False
+}
 limite_letture = 5
 
-def irriga():
-    print("irrigazione eseguita")
-    return "irrigazione"
+def irriga(secondi=5):
+    print("sto irrigando...")
+    stato_serra["stato_motore"] = True
+    time.sleep(secondi)
+    # Al termine dei 5 secondi, il motore si spegne
+    stato_serra["stato_motore"] = False
+    return "irrigazione terminata!"
+
 
 def illumina():
-    print("illuminazione eseguita")
-    return "illuminazione"
+    print(f"illuminazione con stato:{stato_serra['stato_luci']}")
+    return True
 
 @app.route("/", methods=["GET","POST"])
 def casa():
-    messaggio_luci = None
-    messaggio_irr = None
     with Session(engine) as session:
         domanda = select(Letture).order_by(desc(Letture.timestamp)).limit(limite_letture)
         ultime_letture= session.execute(domanda).scalars().all()
@@ -43,19 +50,18 @@ def casa():
 
         if request.method == "POST":
             if "bottone1" in request.form:
-                messaggio_irr = irriga()
-                stato_motore = 1
+                irriga()
+
             elif "bottone2" in request.form:
-                messaggio_luci = illumina()
-        else:
-            messaggio_luci = None
-            messaggio_irr = None
-            stato_motore = 0
+                # prima inverto lo stato ad ogni click del pulsante1
+                stato_serra["stato_luci"] = not stato_serra["stato_luci"]
+                # poi chiamo la funzione 'illumina' che userà lo stato aggiornato
+                illumina()
 
         return render_template("index.html",
                                lista_ultime_letture=ultime_letture,
-                               messaggio_irr=messaggio_irr,
-                               messaggio_luci = messaggio_luci
+                               messaggio_irr=stato_serra["stato_motore"],
+                               messaggio_luci = stato_serra["stato_luci"]
                                )
 @app.route("/letture", methods=["POST"])
 def aggiungi_lettura():
