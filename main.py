@@ -52,7 +52,7 @@ def casa():
             messaggio_irr = None
             stato_motore = 0
 
-        return render_template("index3.html",
+        return render_template("index.html",
                                lista_ultime_letture=ultime_letture,
                                messaggio_irr=messaggio_irr,
                                messaggio_luci = messaggio_luci
