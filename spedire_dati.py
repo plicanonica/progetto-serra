@@ -1,10 +1,12 @@
-#script che deve girare separatamente per mandare temp e hum.
+#script che deve girare separatamente per mandare temp e hum sia allo schermo che all'applicazione web Flask.
 
 #from dht11 import leggi_dht11
 import time
 import requests
+
 import board
 import adafruit_dht
+from schermo import *
 
 # Rimuovo 'from dht11 import leggi_dht11' perché adafruit_dht gestisce già tutto
 
@@ -12,19 +14,21 @@ URL = "http://192.168.1.145:5000/letture"
 
 # Inizializzo il sensore DHT11 sul pin D26
 dht = adafruit_dht.DHT11(board.D26)
+#inizializzo lo schermo: faccio un'istanza alla classe Oled (dunque creo un oggetto 'schermo')
+schermo = Oled()
 
-print("Script avviato. Invio dati ogni 10 secondi...")
+print("Script avviato. Invio dati ogni 10 secondi allo schermo e alla flask app")
 
 try:
     while True:
         try:
-            # Tento di leggere i dati dal sensore
+            # provo a leggere i dati dal sensore
             temp = dht.temperature
             hum = dht.humidity
 
-            # Controllo che i dati non siano None e siano validi
+            # Controllo che i dati non siano None, bensi' validi
             if temp is not None and hum is not None:
-                # Creo il dizionario con le chiavi come stringhe "temperatura" e "umidita"
+                # Creo il dizionario (utile per formato.json) con chiavi 'temp' e 'hum'.
                 dati = {
                     "temp": temp,
                     "hum": hum
@@ -33,16 +37,20 @@ try:
                 # Invio i dati al server
                 risposta = requests.post(URL, json=dati, timeout=5)
                 print(f"Inviato: Temp={temp}°C, Hum={hum}% - Risposta server: {risposta.status_code}")
+                #invio i dati allo schermo:
+                schermo.mostra(dati["temp"], dati["hum"])
+
             else:
                 print("Lettura vuota (None)")
 
-        except RuntimeError as error:
+        except RuntimeError as errore:
             # gestisco i 'Checksum error'
             # Catturo l'errore
-            print(f"Errore di lettura (riprova): {error.args[0]}")
+            print(f"Errore di lettura (riprova): {errore}") #o error.args[0]
 
         # Attendo 10 secondi prima della prossima lettura
         time.sleep(10)
+        schermo.pulisci() # pulisco lo schermo in attesa dei prossimi pacchetti di dati.
 
 except KeyboardInterrupt:
     print("\nProgramma interrotto dall'utente.")

@@ -57,7 +57,6 @@ def casa():
                                messaggio_irr=messaggio_irr,
                                messaggio_luci = messaggio_luci
                                )
-
 @app.route("/letture", methods=["POST"])
 def aggiungi_lettura():
         dati_risposta = request.get_json()

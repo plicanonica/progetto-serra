@@ -19,3 +19,4 @@ def leggi_dht11(dht):
         print(f"attenzione, errore inatteso: {e}")
 
     return temperature, humidity
+
