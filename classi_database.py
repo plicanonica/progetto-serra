@@ -15,16 +15,16 @@ class Letture(Base):
     id: Mapped[int] = MappedColumn(Integer, primary_key=True)
     temperatura: Mapped[float] = MappedColumn(Float)
     umidita: Mapped[int] = MappedColumn(Integer)
-    statoMotore: Mapped[int] = MappedColumn(Integer)
+    #statoMotore: Mapped[int] = MappedColumn(Integer)
     timestamp: Mapped[datetime] = MappedColumn(DateTime, default= datetime.now)
 
-    def __init__(self, temperatura: float, umidita: int, statoMotore: int):
+    def __init__(self, temperatura: float, umidita: int): #ev anche: statoMotore: int
         self.temperatura = temperatura
         self.umidita = umidita
-        self.statoMotore = statoMotore
+        #self.statoMotore = statoMotore
 
     def __repr__(self):
-        return f"<Misure: N:{self.id}, temp:{self.temperatura}, umidita:{self.umidita}, motore:{self.statoMotore}, ts:{self.timestamp}>"
+        return f"<Misure: N:{self.id}, temp:{self.temperatura}, umidita:{self.umidita}, ts:{self.timestamp}>" #ev anche: motore:{self.statoMotore}
 
 #metodo che restituisce se necessario i dati sotto dizionario, utile per formati json.
     def in_dizionario(self):
@@ -32,7 +32,7 @@ class Letture(Base):
             "id":self.id,
             "temperatura":self.temperatura,
             "umidita":self.umidita,
-            "motore": self.statoMotore,
+            #"motore": self.statoMotore,
             "timestamp":self.timestamp
         }
 

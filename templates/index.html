@@ -17,14 +17,12 @@
             <th>Data/Ora</th>
             <th>Temperatura (°C)</th>
             <th>Umidità (%)</th>
-            <th>stato pompa</th>
         </tr>
         {% for lettura in lista_ultime_letture %}
         <tr>
             <td>{{ lettura.timestamp.strftime("%d/%m/%Y %H:%M:%S") }}</td>
             <td>{{ lettura.temperatura }}</td>
             <td>{{ lettura.umidita }}</td>
-            <td>{{ lettura.statoMotore }}</td>
         </tr>
         {% endfor %}
     </table>
