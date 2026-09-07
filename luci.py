@@ -1,25 +1,24 @@
 # luci uv gestite con mosfet logic level
-import lgpio
+import Rpi.GPIO as GPIO
 
 class Luci():
-    def __init__(self, PIN,  h=None, PWM_FREQ=10):
-        if h is None:
-            self.h = lgpio.gpiochip_open(0)
-        else:
-            self.h = h
+    def __init__(self, PIN, PWM_FREQ=10):
         self.PIN = PIN
         self.PWM_FREQ = PWM_FREQ
 
-        #setup, claim:
-        lgpio.gpio_claim_output(self.h, self.PIN)
+        #setup:
+        self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
+        self.pin_pwm.start(0)
 
     def acceso(self, l):
-        lgpio.tx_pwm(self.h, self.PIN, self.PWM_FREQ, l)
+        self.pin_pwm.ChangeDutyCycle(l)
 
     def spento(self):
-        lgpio.tx_pwm(self.h, self.PIN, self.PWM_FREQ, 0)  # duty 0%
+        self.pin_pwm.ChangeDutyCycle(0)
+
     def disconnect(self):
-        lgpio.gpiochip_close(self.h)
+        self.pin_pwm.stop()
+        GPIO.cleanup()
 
 if __name__ == "__main__":
     uv = Luci(19)

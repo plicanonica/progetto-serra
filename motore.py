@@ -4,45 +4,48 @@ Libreria: lgpio
 Pin: ENA=GPIO13 (PWM), IN1=GPIO17, IN2=GPIO27
 """
 
-import lgpio
+import Rpi.GPIO as GPIO
 import time
 
+GPIO.setmode(GPIO.BCM)
+
 class Motore():
-    def __init__(self, ENA, IN1, IN2, h=None, PWM_FREQ=1000):
-        if h is None:
-            self.h = lgpio.gpiochip_open(0)
-        else:
-            self.h = h
+    def __init__(self, ENA, IN1, IN2,  PWM_FREQ=1000):
         self.ENA = ENA
         self.IN1 = IN1
         self.IN2 = IN2
         self.PWM_FREQ = PWM_FREQ
 
-        #setup, claim:
-        lgpio.gpio_claim_output(self.h, self.ENA)
-        lgpio.gpio_claim_output(self.h, self.IN1)
-        lgpio.gpio_claim_output(self.h, self.IN2)
+        #setup:
+        GPIO.setup(self.ENA, GPIO.OUT)
+        GPIO.setup(self.IN1, GPIO.OUT)
+        GPIO.setup(self.IN2, GPIO.OUT)
 
-    def forward(self, v , t):
-        lgpio.gpio_write(self.h, self.IN1, 1)
-        lgpio.gpio_write(self.h, self.IN2, 0)
+        # Inizializzazione del PWM sul pin ENA
+        self.pin_pwm = GPIO.PWM(self.ENA, self.PWM_FREQ)
+        self.pin_pwm.start(0)  # Avvia il PWM con Duty Cycle a 0 (motore fermo)
 
-        lgpio.tx_pwm(self.h, self.ENA, self.PWM_FREQ, v)
+    def avanti(self, v , t):
+        GPIO.output(self.IN1, 1)
+        GPIO.output(self.IN2, 0)
+
+        self.pin_pwm.ChangeDutyCycle(v)
         time.sleep(t)
-    def backward(self, v, t):
-        lgpio.gpio_write(self.h, self.IN1, 0)
-        lgpio.gpio_write(self.h, self.IN2, 1)
+    def indietro(self, v, t):
+        GPIO.output(self.IN1, 0)
+        GPIO.output(self.IN2, 1)
 
-        lgpio.tx_pwm(self.h, self.ENA, self.PWM_FREQ, v)
+        self.pin_pwm.ChangeDutyCycle(v)
         time.sleep(t)
 
     def stop(self):
-        lgpio.gpio_write(self.h, self.IN1, 0)
-        lgpio.gpio_write(self.h, self.IN2, 0)
-        lgpio.tx_pwm(self.h, self.ENA, self.PWM_FREQ, 0)  # duty 0%
+        GPIO.output(self.IN1, 0)
+        GPIO.output(self.IN2, 0)
+        self.pin_pwm.ChangeDutyCycle(0)
 
-    def disconnect(self):
-        lgpio.gpiochip_close(self.h)
+    def disconnetti(self):
+        self.pin_pwm.stop()
+        GPIO.cleanup()
 
 if __name__ == "__main__":
     pompa = Motore(13,5,6)
@@ -52,13 +55,19 @@ if __name__ == "__main__":
             match input_utente:
                 case "fw":
                     print("Test motore DC - direzione avanti")
-                    vel, durata = input("pf scrivi vel,durata").split(",")
-                    pompa.forward(int(vel), int(durata))
+                    dati = input("pf scrivi vel,durata").split(",")
+                    vel = int(dati[0].strip())
+                    durata = int(dati[1].strip())
+
+                    pompa.avanti(vel,durata)
                     pompa.stop()
                 case "bw":
-                    print("Test motore DC - direzione indietro")
-                    vel, durata = input("pf scrivi vel,durata").split(",")
-                    pompa.forward(int(vel), int(durata))
+                    print("Test motore DC - direzione avanti")
+                    dati = input("pf scrivi vel,durata").split(",")
+                    vel = int(dati[0].strip())
+                    durata = int(dati[1].strip())
+
+                    pompa.indietro(vel, durata)
                     pompa.stop()
                 case "st":
                     pompa.stop()
@@ -70,5 +79,5 @@ if __name__ == "__main__":
 
     finally:
         pompa.stop()
-        pompa.disconnect()
-        print("GPIO rilasciati.")
+        pompa.disconnetti()
+        print("GPIO rilasciati correttamente.")

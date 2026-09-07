@@ -1,4 +1,4 @@
-#ultima modifica: 29/08/26 --in serata.
+#ultima modifica: vedi cronologia git.
 
 #libreria per web app
 from flask import Flask, render_template, request, jsonify
@@ -11,11 +11,6 @@ import time
 import requests
 
 #librerie sono unicamente disponibili su rpi4, non da pc di sviluppo.
-
-#import adafruit_dht
-#import board
-#from dht11 import leggi_dht11
-#from schermo import *
 
 #CREO applicazione web:
 app = Flask(__name__) #__name__ è una convenzione che dice a Flask dove# si trovano i file nel progetto.
