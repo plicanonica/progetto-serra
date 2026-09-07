@@ -1,12 +1,13 @@
 # luci uv gestite con mosfet logic level
-import Rpi.GPIO as GPIO
-
+import RPi.GPIO as GPIO
+GPIO.setmode(GPIO.BCM)
 class Luci():
-    def __init__(self, PIN, PWM_FREQ=10):
+    def __init__(self, PIN, PWM_FREQ=1000):
         self.PIN = PIN
         self.PWM_FREQ = PWM_FREQ
 
         #setup:
+        GPIO.setup(self.PIN, GPIO.OUT)
         self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
         self.pin_pwm.start(0)
 
