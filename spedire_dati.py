@@ -56,4 +56,5 @@ except KeyboardInterrupt:
     print("\nProgramma interrotto dall'utente.")
 finally:
     # Rilascio il pin del sensore correttamente alla chiusura
+    schermo.pulisci()
     dht.exit()

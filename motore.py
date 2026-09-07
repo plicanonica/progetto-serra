@@ -4,7 +4,7 @@ Libreria: lgpio
 Pin: ENA=GPIO13 (PWM), IN1=GPIO17, IN2=GPIO27
 """
 
-import Rpi.GPIO as GPIO
+import RPi.GPIO as GPIO
 import time
 
 GPIO.setmode(GPIO.BCM)
