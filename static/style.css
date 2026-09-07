@@ -2,7 +2,7 @@ body {
     font-family: Helvetica;
     max-width: 900px;
     margin: 40px auto;
-    background-color: #feefe5;
+    background-color: #fffbe6;
     }
 table {
     width: 100%;
@@ -17,30 +17,33 @@ th, td {
 th {
     background: #feefe5;
 }
+.container-bottoni{
+    display: flex;       /* Attiva Flexbox */
+    gap: 10px;           /* Crea lo spazio orizzontale tra i due bottoni */
+    padding: 15px 10px;
+}
 #bottone1 {
     padding: 12px 24px;
-    background-color: darkblue;
+    background-color: cadetblue;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-size: 16px;
-    transform: translate(50px, 20px);
 }
 #bottone1:hover {
-    background-color: blue;
+    background-color: dodgerblue;
 }
 
 #bottone2 {
     padding: 12px 25px;
-    background-color: blueviolet;
+    background-color: coral;
     color: white;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-size: 16px;
-    transform: translate(150px, -20px);
 }
 #bottone2:hover {
-    background-color: violet;
+    background-color: yellow;
 }

@@ -5,11 +5,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Monitoraggio serra</title>
+    <!--
+    Bootstrap CSS pre-compilato via CDN jsDelivr
+    <link href="https://jsdelivr.net" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    -->
+    <!-- il mio file personale di stile css (prioritario) -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    <h1>Ultime letture da sensore DHT11:</h1>
+    <h1 style="color: midnightblue">Monitoraggio da remoto della tua PiSerra</h1>
+    <h2 style="color: darkslategrey">Ultime letture da sensore DHT11:</h2>
+
     <!--se sono presenti letture (lista):-->
     {% if lista_ultime_letture %}
     <table>
@@ -27,26 +34,32 @@
         {% endfor %}
     </table>
     {% else %}
-    <p>Nessuna lettura ancora registrata.</p>
+    <p style="font-weight: bold ; color: red" >Nessuna lettura ancora registrata.</p>
     {% endif %}
+    <div class="container-bottoni">
+        <form method="POST">
+            <button type="submit" id="bottone1" name="bottone1">irriga</button>
+        </form>
+        <form method="POST">
+            <button type="submit" id="bottone2" name="bottone2">illumina</button>
+        </form>
+    </div>
 
-    <form method="POST">
-        <button type="submit" id="bottone1" name="bottone1">irriga</button>
-    </form>
-    <form method="POST">
-        <button type="submit" id="bottone2" name="bottone2">illumina</button>
-    </form>
-
-    {% if messaggio_irr %}
-        <p style="color: green ; font-weight: bold">irrigazione on</p>
-    {% else %}
-        <p style="color: darkorange ; font-weight: bold">irrigazione off</p>
-    {% endif %}
-
-    {% if messaggio_luci %}
+    {% if condizione_luci %}
         <p style="color: green ; font-weight: bold">luci on</p>
     {% else %}
-        <p style="color: darkorange ; font-weight: bold">luci off</p>
+        <p style="color: darkred ; font-weight: bold">luci off</p>
     {% endif %}
 
+    {% with messaggi = get_flashed_messages() %}
+        {% if messaggi %}
+            {% for msg in messaggi %}
+                <p style="color: darkgreen">{{msg}}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+<!-- Bootstrap JS Bundle con funzioni pre-compilate
+<script src="https://jsdelivr.net" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+-->
 </body>
