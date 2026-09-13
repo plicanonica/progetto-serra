@@ -11,6 +11,9 @@ from sqlalchemy import create_engine, select, desc
 from sqlalchemy.orm import Session
 from classi_database import Base, Letture
 
+from motore import Motore
+from luci import Luci
+
 import time
 
 #librerie sono unicamente disponibili su rpi4, non da pc di sviluppo.
@@ -30,12 +33,14 @@ stato_serra = {
 limite_letture = 5
 #imposto un limite globale di tempo per l'irrigazione delle piante.
 tempo_irrigazione = 3
+pompa = Motore(13,5,6)
+led = Luci(19)
 
 def irriga(t_irrigazione):
     #logica di simulazione virtuale della pompa peristaltica al lavoro (dopo tolgo 'stato_motore' pk è inutile)
     print("sto irrigando...")
     stato_serra["stato_motore"] = True
-    time.sleep(t_irrigazione)
+    pompa.avanti(100,t_irrigazione)
     # Al termine dei n secondi, il motore si spegne
     stato_serra["stato_motore"] = False
     print("irrigazione terminata.")
@@ -44,6 +49,10 @@ def irriga(t_irrigazione):
 def illumina():
     #simulazione virtuale dello stato delle luci
     print(f"illuminazione con stato:{stato_serra['stato_luci']}")
+    if stato_serra["stato_luci"] == True:
+        led.acceso(70)
+    else:
+        led.spento()
 
 @app.route("/", methods=["GET","POST"])
 def casa():
