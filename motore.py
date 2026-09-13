@@ -35,11 +35,11 @@ class Motore():
 
         # SE IL PWM NON ESISTE: lo creo per la prima volta
         try:
-            self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
+            self.pin_pwm = GPIO.PWM(self.ENA, self.PWM_FREQ)
             self.pin_pwm.start(0)
         except RuntimeError:
             # Caso limite: se Flask si è riavviato male e il PWM risulta ancora attivo, lo sovrascrivo in sicurezza
-            self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
+            self.pin_pwm = GPIO.PWM(self.ENA, self.PWM_FREQ)
             self.pin_pwm.start(0)
 
     def avanti(self, v, t):
