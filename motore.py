@@ -29,14 +29,18 @@ class Motore():
         GPIO.setup(self.IN2, GPIO.OUT)
         GPIO.setwarnings(True) # Ripristina i warning per altri potenziali problemi gravi
 
-        # Inizializzazione o reset del PWM sul pin ENA
+        # SE IL PWM ESISTE GIÀ: non lo ricreo, la funzione di setup termina già.
         if self.pin_pwm is not None:
-            try:
-                self.pin_pwm.stop()
-            except:
-                pass
-        self.pin_pwm = GPIO.PWM(self.ENA, self.PWM_FREQ)
-        self.pin_pwm.start(0)
+            return
+
+        # SE IL PWM NON ESISTE: lo creo per la prima volta
+        try:
+            self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
+            self.pin_pwm.start(0)
+        except RuntimeError:
+            # Caso limite: se Flask si è riavviato male e il PWM risulta ancora attivo, lo sovrascrivo in sicurezza
+            self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
+            self.pin_pwm.start(0)
 
     def avanti(self, v, t):
         self.setup_gpio() # Assicura che i pin siano pronti prima di muoversi
