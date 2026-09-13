@@ -7,45 +7,67 @@ Pin: ENA=GPIO13 (PWM), IN1=GPIO17, IN2=GPIO27
 import RPi.GPIO as GPIO
 import time
 
-GPIO.setmode(GPIO.BCM)
-
 class Motore():
-    def __init__(self, ENA, IN1, IN2,  PWM_FREQ=1000):
+    def __init__(self, ENA, IN1, IN2, PWM_FREQ=1000):
         self.ENA = ENA
         self.IN1 = IN1
         self.IN2 = IN2
         self.PWM_FREQ = PWM_FREQ
+        self.pin_pwm = None  # Verrà inizializzato nel setup
 
-        #setup:
+    def setup_gpio(self):
+        """Configuro i GPIO solo quando necessario, evitando warning se già attivi."""
+        try:
+            GPIO.setmode(GPIO.BCM)
+        except ValueError:
+            pass # Se è già impostata, ignora l'errore
+
+        # Configura i pin ignorando temporaneamente i warning di occupazione passata
+        GPIO.setwarnings(False)
         GPIO.setup(self.ENA, GPIO.OUT)
         GPIO.setup(self.IN1, GPIO.OUT)
         GPIO.setup(self.IN2, GPIO.OUT)
+        GPIO.setwarnings(True) # Ripristina i warning per altri potenziali problemi gravi
 
-        # Inizializzazione del PWM sul pin ENA
+        # Inizializzazione o reset del PWM sul pin ENA
+        if self.pin_pwm is not None:
+            try:
+                self.pin_pwm.stop()
+            except:
+                pass
         self.pin_pwm = GPIO.PWM(self.ENA, self.PWM_FREQ)
-        self.pin_pwm.start(0)  # Avvia il PWM con Duty Cycle a 0 (motore fermo)
+        self.pin_pwm.start(0)
 
-    def avanti(self, v , t):
-        GPIO.output(self.IN1, 1)
-        GPIO.output(self.IN2, 0)
+    def avanti(self, v, t):
+        self.setup_gpio() # Assicura che i pin siano pronti prima di muoversi
+        GPIO.output(self.IN1, GPIO.HIGH)
+        GPIO.output(self.IN2, GPIO.LOW)
 
         self.pin_pwm.ChangeDutyCycle(v)
         time.sleep(t)
+        self.stop() # Spegne il motore automaticamente dopo il tempo stabilito
+
     def indietro(self, v, t):
-        GPIO.output(self.IN1, 0)
-        GPIO.output(self.IN2, 1)
+        self.setup_gpio() # Assicura che i pin siano pronti
+        GPIO.output(self.IN1, GPIO.LOW)
+        GPIO.output(self.IN2, GPIO.HIGH)
 
         self.pin_pwm.ChangeDutyCycle(v)
         time.sleep(t)
+        self.stop() # Spegne il motore automaticamente
 
     def stop(self):
-        GPIO.output(self.IN1, 0)
-        GPIO.output(self.IN2, 0)
-        self.pin_pwm.ChangeDutyCycle(0)
+        # Evita crash se viene chiamato stop() prima che il PWM sia configurato
+        if self.pin_pwm:
+            GPIO.output(self.IN1, GPIO.LOW)
+            GPIO.output(self.IN2, GPIO.LOW)
+            self.pin_pwm.ChangeDutyCycle(0)
 
     def disconnetti(self):
-        self.pin_pwm.stop()
-        GPIO.cleanup()
+        if self.pin_pwm:
+            self.pin_pwm.stop()
+        # Nota: cleanup rimuove la configurazione solo dei pin usati da QUESTA istanza
+        GPIO.cleanup((self.ENA, self.IN1, self.IN2))
 
 if __name__ == "__main__":
     pompa = Motore(13,5,6)

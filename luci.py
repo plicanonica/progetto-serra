@@ -1,25 +1,46 @@
 # luci uv gestite con mosfet logic level
 import RPi.GPIO as GPIO
-GPIO.setmode(GPIO.BCM)
+
 class Luci():
     def __init__(self, PIN, PWM_FREQ=1000):
         self.PIN = PIN
         self.PWM_FREQ = PWM_FREQ
+        self.pin_pwm = None
 
-        #setup:
+    def setup_gpio(self):
+        """Configuro i GPIO solo quando necessario, evitando warning se già attivi."""
+        try:
+            GPIO.setmode(GPIO.BCM)
+        except ValueError:
+            pass  # Se è già impostata, ignora l'errore
+
+        # Configura i pin ignorando temporaneamente i warning di occupazione passata
+        GPIO.setwarnings(False)
         GPIO.setup(self.PIN, GPIO.OUT)
+        GPIO.setwarnings(True)  # Ripristina i warning per altri potenziali problemi gravi
+
+        # Inizializzazione o reset del PWM sul pin ENA
+        if self.PIN is not None:
+            try:
+                self.PIN.stop()
+            except:
+                pass
         self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
         self.pin_pwm.start(0)
 
     def acceso(self, l):
+        self.setup_gpio()
         self.pin_pwm.ChangeDutyCycle(l)
 
     def spento(self):
-        self.pin_pwm.ChangeDutyCycle(0)
+        if self.pin_pwm:
+            self.pin_pwm.ChangeDutyCycle(0)
 
     def disconnect(self):
-        self.pin_pwm.stop()
-        GPIO.cleanup()
+        if self.pin_pwm:
+            self.pin_pwm.stop()
+        # Nota: cleanup rimuove la configurazione solo dei pin usati da QUESTA istanza
+        GPIO.cleanup((self.PIN))
 
 if __name__ == "__main__":
     uv = Luci(19)
