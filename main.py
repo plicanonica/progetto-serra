@@ -16,7 +16,7 @@ from luci import Luci
 
 import time
 
-#librerie sono unicamente disponibili su rpi4, non da pc di sviluppo.
+#librerie che sono unicamente disponibili su rpi4, non da pc di sviluppo.
 
 #CREO applicazione web:
 app = Flask(__name__) #__name__ è una convenzione che dice a Flask dove# si trovano i file nel progetto.

@@ -40,12 +40,9 @@ if __name__ == '__main__':
     #creo la tabella se non esiste già.
     Base.metadata.create_all(engine)
 
-"""""
-test di aggiunta d'istanza alla tabella: 
+#test di aggiunta d'istanza alla tabella:
 
-     with Session(engine) as session:
-        nuova_lettura = Letture(12, 5, 0)
+    with Session(engine) as session:
+        nuova_lettura = Letture(12, 5)
         session.add(nuova_lettura)
         session.commit()
-        
-"""""
