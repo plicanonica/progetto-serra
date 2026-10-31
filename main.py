@@ -32,7 +32,7 @@ stato_serra = {
 #imposto un limite di letture da database che si possono vedere dalla web app.
 limite_letture = 5
 #imposto un limite globale di tempo per l'irrigazione delle piante.
-tempo_irrigazione = 3
+tempo_irrigazione = 15
 pompa = Motore(13,5,6)
 led = Luci(19)
 
@@ -41,6 +41,7 @@ def irriga(t_irrigazione):
     print("sto irrigando...")
     stato_serra["stato_motore"] = True
     pompa.avanti(100,t_irrigazione)
+    pompa.indietro(100,t_irrigazione)
     # Al termine dei n secondi, il motore si spegne
     stato_serra["stato_motore"] = False
     print("irrigazione terminata.")
