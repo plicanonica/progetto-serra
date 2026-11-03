@@ -1,0 +1,11 @@
+[Unit]
+Description=Primo programma inerente lo script principale
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Documents/programmazione/progetto_serra/backupserra
+ExecStart=/home/pi/Documents/programmazione/progetto_serra/myenv/bin/python /home/pi/Documents/programmazione/progetto_serra/backupserra/main.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

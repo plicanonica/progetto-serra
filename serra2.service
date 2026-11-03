@@ -1,0 +1,13 @@
+[Unit]
+Description=Secondo programma riguardante l'invio di dati al server, che richiede automaticamente la presenza del primo programma
+After=primo.service
+Requires=primo.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Documents/programmazione/progetto_serra/backupserra
+ExecStart=/home/pi/Documents/programmazione/progetto_serra/myenv/bin/python /home/pi/Documents/programmazione/progetto_serra/backupserra/spedire_dati.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
