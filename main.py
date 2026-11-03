@@ -10,11 +10,10 @@ from flask import Flask, render_template, request, jsonify, flash
 from sqlalchemy import create_engine, select, desc
 from sqlalchemy.orm import Session
 from classi_database import Base, Letture
-
+#importo le classi necessarie alla configurazione della pompa e delle luci.
 from motore import Motore
 from luci import Luci
 
-import time
 
 #librerie che sono unicamente disponibili su rpi4, non da pc di sviluppo.
 
@@ -51,7 +50,7 @@ def illumina():
     #simulazione virtuale dello stato delle luci
     print(f"illuminazione con stato:{stato_serra['stato_luci']}")
     if stato_serra["stato_luci"] == True:
-        led.acceso(70)
+        led.acceso(100)
     else:
         led.spento()
 
@@ -64,7 +63,7 @@ def casa():
 
         if request.method == "POST":
             if "bottone1" in request.form:
-                flash(f"sto irrigando, timer impostato su {tempo_irrigazione} secondi.")
+                flash(f"timer impostato su {tempo_irrigazione} secondi.")
                 irriga(tempo_irrigazione)
                 flash("irrigazione terminata!")
 
@@ -93,7 +92,6 @@ def aggiungi_lettura():
             session.refresh(nuova_lettura)
             return jsonify(nuova_lettura.in_dizionario()), 201
 
-#per ora c'è solo la web app che stampa i dati a schermo
 if __name__ == "__main__":
     Base.metadata.create_all(engine)
     app.run(host='0.0.0.0', port=5000, debug=True)

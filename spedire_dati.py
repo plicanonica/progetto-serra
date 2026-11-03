@@ -6,12 +6,13 @@ import requests
 
 import board
 import adafruit_dht
-from schermo import *
+from schermo import Oled
 
 # Rimuovo 'from dht11 import leggi_dht11' perché adafruit_dht gestisce già tutto
-
+#creo una variabile URL contenente il percorso della web app a cui vengono spediti i dati di hum e temp.
 URL = "http://192.168.1.145:5000/letture"
-
+#definisco timer di lettura dht11, invio dati e rinnovo del display oled.
+timer_invio = 60
 # Inizializzo il sensore DHT11 sul pin D26
 dht = adafruit_dht.DHT11(board.D26)
 #inizializzo lo schermo: faccio un'istanza alla classe Oled (dunque creo un oggetto 'schermo')
@@ -44,13 +45,13 @@ try:
                 print("Lettura vuota (None)")
 
         except RuntimeError as errore:
-            # gestisco i 'Checksum error'
+            # gestisco i 'Checksum error' del DHT11
             # Catturo l'errore
             print(f"Errore di lettura (riprova): {errore}") #o error.args[0]
 
-        # Attendo 10 secondi prima della prossima lettura
-        time.sleep(10)
-        schermo.pulisci() # pulisco lo schermo in attesa dei prossimi pacchetti di dati.
+        # Attendo 'timer_invio' secondi prima della prossima iteraziione
+        time.sleep(timer_invio)
+        schermo.pulisci() # pulisco lo schermo in attesa dei prossimi pacchetti di dati da stampare.
 
 except KeyboardInterrupt:
     print("\nProgramma interrotto dall'utente.")

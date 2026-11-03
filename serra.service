@@ -1,9 +1,9 @@
 [Unit]
-Description = serra automatica che rileva dati sensibili come umidità e temperatura e li trasmette ad un'applicazione web accessibile all'utente per una semplice visualizzazione.
+Description = serra domotica
 After = Network.target
 [Service]
 ExecStart = /home/pi/Documents/programmazione/progetto_serra/myenv/bin/python
-WorkingDirectory = /home/pi/Documents/programmazione/progetto_serra/script
+WorkingDirectory = /home/pi/Documents/programmazione/progetto_serra/backupserra
 StandardOutput = inherit
 StandardErr = inherit
 Restart = always

@@ -10,7 +10,7 @@ class Base(DeclarativeBase):
     pass
 
 class Letture(Base):
-    #configurazione delle colonne della tabella = attributi della classe Misure
+    #configurazione delle colonne della tabella = attributi della classe Letture
     __tablename__ = 'misurazioni'
     id: Mapped[int] = MappedColumn(Integer, primary_key=True)
     temperatura: Mapped[float] = MappedColumn(Float)
@@ -40,7 +40,7 @@ if __name__ == '__main__':
     #creo la tabella se non esiste già.
     Base.metadata.create_all(engine)
 
-#test di aggiunta d'istanza alla tabella:
+    #test di aggiunta d'istanza alla tabella:
 
     with Session(engine) as session:
         nuova_lettura = Letture(12, 5)
