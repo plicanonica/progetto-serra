@@ -94,4 +94,4 @@ def aggiungi_lettura():
 
 if __name__ == "__main__":
     Base.metadata.create_all(engine)
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=False)
