@@ -12,7 +12,7 @@ from schermo import Oled
 #creo una variabile URL contenente il percorso della web app a cui vengono spediti i dati di hum e temp.
 URL = "http://192.168.1.145:5000/letture"
 #definisco timer di lettura dht11, invio dati e rinnovo del display oled.
-timer_invio = 60
+timer_invio = 3600
 # Inizializzo il sensore DHT11 sul pin D26
 dht = adafruit_dht.DHT11(board.D26)
 #inizializzo lo schermo: faccio un'istanza alla classe Oled (dunque creo un oggetto 'schermo')
