@@ -5,7 +5,7 @@ from adafruit_ssd1306 import SSD1306_I2C
 from PIL import Image, ImageDraw, ImageFont
 
 import subprocess
-indirizzo_ip = subprocess.check_output(["hostname", "-I"]).decode().split()[0]
+#indirizzo_ip = subprocess.check_output(["hostname", "-I"]).decode().split()[0]
 
 class Oled:
     """Classe che gestisce schermo OLED SSD1306."""
@@ -35,7 +35,7 @@ class Oled:
         #pulizia del buffer prima di scrivere
         self.draw.rectangle((0, 0, self.width, self.height), outline=0, fill=0)
         #intestazione
-        self.draw.text((0,0),f"IP:{indirizzo_ip}", font=self.font_piccolo, fill=255)
+        self.draw.text((0,0),f"IP: non disponibile", font=self.font_piccolo, fill=255)
         #scrittura dei dati rivevati da sensore DHT11 (che verranno passati al metodo mostra() come parametri di temperatura e umidita)
         if temperatura is not None and umidita is not None:
             self.draw.text((0, 20), f"Temp: {temperatura}°C", font=self.font_grande, fill=255)
