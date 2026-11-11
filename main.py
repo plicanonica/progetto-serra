@@ -36,12 +36,12 @@ pompa = Motore(13,5,6)
 led = Luci(19)
 
 def irriga(t_irrigazione):
-    #logica di simulazione virtuale della pompa peristaltica al lavoro (dopo tolgo 'stato_motore' pk è inutile)
     print("sto irrigando...")
     stato_serra["stato_motore"] = True
-    pompa.avanti(100,t_irrigazione)
-    pompa.indietro(100,t_irrigazione)
-    # Al termine dei n secondi, il motore si spegne
+    pompa.avanti(100,t_irrigazione/2)
+    pompa.avanti(60, t_irrigazione*2)
+    pompa.indietro(100,t_irrigazione/2)
+    # Al termine dei 2n secondi, il motore si spegne
     stato_serra["stato_motore"] = False
     print("irrigazione terminata.")
 
