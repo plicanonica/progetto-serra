@@ -15,7 +15,7 @@
 
 <body>
     <h1 style="color: midnightblue">Monitoraggio da remoto della tua PiSerra</h1>
-    <h2 style="color: darkslategrey">Letture delle ultime {{ lista_ultime_letture | length }} ore</h2>
+    <h2 style="color: darkslategrey">Letture delle ultime {{ (lista_ultime_letture | length) * 2 }} ore</h2>
 
     <!--se sono presenti letture (lista):-->
     {% if lista_ultime_letture %}
