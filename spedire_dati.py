@@ -18,7 +18,7 @@ dht = adafruit_dht.DHT11(board.D26)
 #inizializzo lo schermo: faccio un'istanza alla classe Oled (dunque creo un oggetto 'schermo')
 schermo = Oled()
 
-print("Script avviato. Invio dati ogni 10 secondi allo schermo e alla flask app")
+print(f"Script avviato. Invio dati ogni {timer_invio} secondi allo schermo e alla flask app")
 
 try:
     while True:
@@ -35,10 +35,13 @@ try:
                     "hum": hum
                 }
 
-                # Invio i dati al server
+                # Invio i dati al server:
                 risposta = requests.post(URL, json=dati, timeout=5)
                 print(f"Inviato: Temp={temp}°C, Hum={hum}% - Risposta server: {risposta.status_code}")
-                #invio i dati allo schermo:
+
+                #invio dati a display:
+                schermo.pulisci()  # pulisco lo schermo in attesa dei prossimi pacchetti di dati da stampare.
+                #mostro i dati su schermo:
                 schermo.mostra(dati["temp"], dati["hum"])
 
             else:
@@ -47,15 +50,16 @@ try:
         except RuntimeError as errore:
             # gestisco i 'Checksum error' del DHT11
             # Catturo l'errore
-            print(f"Errore di lettura (riprova): {errore}") #o error.args[0]
+            print(f"Errore di lettura: {errore}")
+            time.sleep(2)
+            continue
 
         # Attendo 'timer_invio' secondi prima della prossima iteraziione
         time.sleep(timer_invio)
-        schermo.pulisci() # pulisco lo schermo in attesa dei prossimi pacchetti di dati da stampare.
 
 except KeyboardInterrupt:
     print("\nProgramma interrotto dall'utente.")
 finally:
-    # Rilascio il pin del sensore correttamente alla chiusura
+    # Rilascio il pin del sensore correttamente alla chiusura del proramma
     schermo.pulisci()
     dht.exit()
