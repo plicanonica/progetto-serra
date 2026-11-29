@@ -27,32 +27,39 @@ try:
             temp = dht.temperature
             hum = dht.humidity
 
-            # Controllo che i dati non siano None, bensi' validi
-            if temp is not None and hum is not None:
-                # Creo il dizionario (utile per formato.json) con chiavi 'temp' e 'hum'.
-                dati = {
-                    "temp": temp,
-                    "hum": hum
-                }
+        except RuntimeError as errore1:
+            # gestisco i 'Checksum error' del DHT11
+            # Catturo l'errore
+            print(f"Errore di lettura: {errore1}")
+            time.sleep(2)
+            continue
 
+        if temp is not None and hum is not None:
+            # Creo il dizionario (utile per formato.json) con chiavi 'temp' e 'hum'.
+            dati = {
+                "temp": temp,
+                "hum": hum
+            }
+
+            # invio dati a display:
+            schermo.pulisci()  # pulisco lo schermo in attesa dei prossimi pacchetti di dati da stampare.
+            # mostro i dati su schermo:
+            schermo.mostra(dati["temp"], dati["hum"])
+
+            try:
                 # Invio i dati al server:
                 risposta = requests.post(URL, json=dati, timeout=5)
                 print(f"Inviato: Temp={temp}°C, Hum={hum}% - Risposta server: {risposta.status_code}")
 
-                #invio dati a display:
-                schermo.pulisci()  # pulisco lo schermo in attesa dei prossimi pacchetti di dati da stampare.
-                #mostro i dati su schermo:
-                schermo.mostra(dati["temp"], dati["hum"])
-
-            else:
-                print("Lettura vuota (None)")
-
-        except RuntimeError as errore:
-            # gestisco i 'Checksum error' del DHT11
-            # Catturo l'errore
-            print(f"Errore di lettura: {errore}")
+            except requests.RequestException as errore2:
+                print(f"riprovo a mandare un nuovo pacchetto di dati. Errore: {e}")
+                time.sleep(2)
+                continue
+        else:
+            print("Lettura vuota (None). riprovo")
             time.sleep(2)
             continue
+
 
         # Attendo 'timer_invio' secondi prima della prossima iteraziione
         time.sleep(timer_invio)
