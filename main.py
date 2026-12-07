@@ -15,6 +15,7 @@ from motore import Motore
 from luci import Luci
 
 
+
 #librerie che sono unicamente disponibili su rpi4, non da pc di sviluppo.
 
 #CREO applicazione web:
@@ -28,6 +29,7 @@ stato_serra = {
     "stato_motore": False,
     "stato_luci": False
 }
+timer_invio_dati = 1000
 #imposto un limite di letture da database che si possono vedere dalla web app.
 limite_letture = 5
 #imposto un limite globale di tempo per l'irrigazione delle piante.
@@ -75,7 +77,8 @@ def casa():
 
         return render_template("index.html",
                                lista_ultime_letture=ultime_letture,
-                               condizione_luci = stato_serra["stato_luci"]
+                               condizione_luci = stato_serra["stato_luci"],
+                               timer_invio = timer_invio_dati
                                )
 @app.route("/letture", methods=["POST"])
 def aggiungi_lettura():
