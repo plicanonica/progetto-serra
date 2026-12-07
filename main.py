@@ -29,9 +29,9 @@ stato_serra = {
     "stato_motore": False,
     "stato_luci": False
 }
-timer_invio_dati = 1000
+timer_invio_dati = 7200
 #imposto un limite di letture da database che si possono vedere dalla web app.
-limite_letture = 5
+limite_letture = 10
 #imposto un limite globale di tempo per l'irrigazione delle piante.
 tempo_irrigazione = 15
 pompa = Motore(13,5,6)
@@ -65,7 +65,6 @@ def casa():
 
         if request.method == "POST":
             if "bottone1" in request.form:
-                flash(f"timer impostato su {tempo_irrigazione} secondi.")
                 irriga(tempo_irrigazione)
                 flash("irrigazione terminata!")
 

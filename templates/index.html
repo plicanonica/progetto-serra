@@ -65,7 +65,7 @@
     {% with messaggi = get_flashed_messages() %}
         {% if messaggi %}
             {% for msg in messaggi %}
-                <p style="color: darkgreen">{{msg}}</p>
+                <p style="color: blue; font-weight: bold;">{{msg}}</p>
             {% endfor %}
         {% endif %}
     {% endwith %}

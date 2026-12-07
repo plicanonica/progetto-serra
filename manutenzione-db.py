@@ -27,4 +27,4 @@ def eliminazione(letture_da_tenere):
         print(f"Eliminate {numero_righe_eliminate} letture.")
 
 if __name__ == "__main__":
-    eliminazione(seleziona(150))
+    eliminazione(seleziona(200))
