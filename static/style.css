@@ -4,6 +4,21 @@ body {
     margin: 40px auto;
     background-color: #fffbe6;
     }
+.intestazione {
+    display: flex;                  /* Attiva Flexbox per i figli diretti */
+    flex-direction: row;            /* Dispone titoli e immagine in orizzontale */
+    justify-content: space-between; /* Distribuisce lo spazio tra titoli e immagine */
+    padding: 10px;                  /* Aggiunge 10 px sopra/sotto */
+    }
+.immagine-intestazione {
+  width: 262px;
+  height: auto;
+  object-fit: contain;
+  border: 5px solid black; /* spessore, stile e colore del contorno */
+}
+.titoli {
+    flex: 1; /* Occupa lo spazio disponibile nel contenitore */
+    }
 table {
     width: 100%;
     border-collapse: collapse;

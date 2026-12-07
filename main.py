@@ -20,7 +20,7 @@ from luci import Luci
 #CREO applicazione web:
 app = Flask(__name__) #__name__ è una convenzione che dice a Flask dove# si trovano i file nel progetto.
 engine = create_engine('sqlite:///Risorse/dati.db', echo = False)
-#chiave che mantiene un cookie di salvataggio crittografato e sicuro
+#chiave che mantiene un cookie di salvataggio crittografato (sicuro)
 app.secret_key = "una-chiave-estremamente-complessa-da-decifrare"
 
 #tratto le variabili di stato in modo provvisiorio (dizionario in vita finché server attivo)

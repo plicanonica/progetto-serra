@@ -14,9 +14,19 @@
 </head>
 
 <body>
-    <h1 style="color: midnightblue">Monitoraggio da remoto della tua PiSerra</h1>
-    <h2 style="color: darkslategrey">Letture delle ultime {{ (lista_ultime_letture | length) * 2 }} ore</h2>
+    <div class="intestazione">
+        <div class="titoli">
+            <h1 style="color: midnightblue">Monitoraggio da remoto della tua PiSerra</h1>
+            <h2 style="color: darkslategrey">Letture delle ultime {{ (lista_ultime_letture | length) * 2 }} ore</h2>
+        </div>
 
+        <img class="immagine-intestazione"
+             src="{{ url_for('static', filename='images/img1.jpg') }}"
+             alt="immagine non disponibile."
+             width="262"
+             height="171"
+        >
+    </div>
     <!--se sono presenti letture (lista):-->
     {% if lista_ultime_letture %}
     <table>
@@ -36,6 +46,7 @@
     {% else %}
     <p style="font-weight: bold ; color: red" >Nessuna lettura ancora registrata.</p>
     {% endif %}
+
     <div class="container-bottoni">
         <form method="POST">
             <button type="submit" id="bottone1" name="bottone1">irriga</button>
