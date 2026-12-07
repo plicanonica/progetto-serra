@@ -60,7 +60,6 @@ try:
             time.sleep(2)
             continue
 
-
         # Attendo 'timer_invio' secondi prima della prossima iteraziione
         time.sleep(timer_invio)
 

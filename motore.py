@@ -1,6 +1,6 @@
 """
 motore DC con driver L298N su Raspberry Pi 4
-Libreria: lgpio
+Libreria: RPi.GPIO
 Pin: ENA=GPIO13 (PWM), IN1=GPIO17, IN2=GPIO27
 """
 

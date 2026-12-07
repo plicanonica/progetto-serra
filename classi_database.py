@@ -4,7 +4,7 @@ from sqlalchemy import create_engine, Integer,Float, DateTime, String
 from sqlalchemy.orm import Session, DeclarativeBase,Mapped, MappedColumn
 
 #creo connessione al database
-engine = create_engine('sqlite:///Risorse/dati.db', echo=True) #echo = True: stampo a schermo tutte le query generate da sqlalchemy
+engine = create_engine('sqlite:///Risorse/dati.db', echo=False) #echo = True: stampo a schermo tutte le query generate da sqlalchemy
 
 class Base(DeclarativeBase):
     pass
@@ -18,13 +18,13 @@ class Letture(Base):
     #statoMotore: Mapped[int] = MappedColumn(Integer)
     timestamp: Mapped[datetime] = MappedColumn(DateTime, default= datetime.now)
 
-    def __init__(self, temperatura: float, umidita: int): #ev anche: statoMotore: int
+    def __init__(self, temperatura: float, umidita: int):
         self.temperatura = temperatura
         self.umidita = umidita
         #self.statoMotore = statoMotore
 
     def __repr__(self):
-        return f"<Misure: N:{self.id}, temp:{self.temperatura}, umidita:{self.umidita}, ts:{self.timestamp}>" #ev anche: motore:{self.statoMotore}
+        return f"<Misure: N:{self.id}, temp:{self.temperatura}, umidita:{self.umidita}, ts:{self.timestamp}>"
 
 #metodo che restituisce se necessario i dati sotto dizionario, utile per formati json.
     def in_dizionario(self):
@@ -32,7 +32,6 @@ class Letture(Base):
             "id":self.id,
             "temperatura":self.temperatura,
             "umidita":self.umidita,
-            #"motore": self.statoMotore,
             "timestamp":self.timestamp
         }
 
@@ -46,3 +45,4 @@ if __name__ == '__main__':
         nuova_lettura = Letture(12, 5)
         session.add(nuova_lettura)
         session.commit()
+        print(nuova_lettura.__repr__())
