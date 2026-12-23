@@ -5,7 +5,7 @@ from adafruit_ssd1306 import SSD1306_I2C
 from PIL import Image, ImageDraw, ImageFont
 
 import subprocess
-#indirizzo_ip = subprocess.check_output(["hostname", "-I"]).decode().split()[0]
+
 
 class Oled:
     """Classe che gestisce schermo OLED SSD1306."""
