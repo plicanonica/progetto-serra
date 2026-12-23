@@ -1,25 +1,15 @@
-#ultima modifica: vedi cronologia git.
-
-#problema da risolvere: riuscire a mandare un messaggio confortevole all'utente
-#durante la fase di irrigazione avviata all'attivazione del bottone1.
-#possibile sol: Utilizzare lo Streaming HTTP (Generators) --> Senza JavaScript !
-
 #libreria per web app
 from flask import Flask, render_template, request, jsonify, flash
-#libreria per database
+#librerie per database
 from sqlalchemy import create_engine, select, desc
 from sqlalchemy.orm import Session
 from classi_database import Base, Letture
-#importo le classi necessarie alla configurazione della pompa e delle luci.
+#importo moduli con le classi necessarie alla configurazione della pompa e delle luci.
 from motore import Motore
 from luci import Luci
 
-
-
-#librerie che sono unicamente disponibili su rpi4, non da pc di sviluppo.
-
 #CREO applicazione web:
-app = Flask(__name__) #__name__ è una convenzione che dice a Flask dove# si trovano i file nel progetto.
+app = Flask(__name__) #__name__ è una convenzione che dice a Flask dove si trovano i file nel progetto.
 engine = create_engine('sqlite:///Risorse/dati.db', echo = False)
 #chiave che mantiene un cookie di salvataggio crittografato (sicuro)
 app.secret_key = "una-chiave-estremamente-complessa-da-decifrare"
@@ -29,11 +19,11 @@ stato_serra = {
     "stato_motore": False,
     "stato_luci": False
 }
-timer_invio_dati = 7200
+timer_invio_dati = 1800
 #imposto un limite di letture da database che si possono vedere dalla web app.
 limite_letture = 10
 #imposto un limite globale di tempo per l'irrigazione delle piante.
-tempo_irrigazione = 15
+tempo_irrigazione = 30
 pompa = Motore(13,5,6)
 led = Luci(19)
 
@@ -49,7 +39,7 @@ def irriga(t_irrigazione):
 
 
 def illumina():
-    #simulazione virtuale dello stato delle luci
+    #stato delle luci
     print(f"illuminazione con stato:{stato_serra['stato_luci']}")
     if stato_serra["stato_luci"] == True:
         led.acceso(100)
