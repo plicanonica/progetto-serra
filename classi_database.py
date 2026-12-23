@@ -15,18 +15,16 @@ class Letture(Base):
     id: Mapped[int] = MappedColumn(Integer, primary_key=True)
     temperatura: Mapped[float] = MappedColumn(Float)
     umidita: Mapped[int] = MappedColumn(Integer)
-    #statoMotore: Mapped[int] = MappedColumn(Integer)
     timestamp: Mapped[datetime] = MappedColumn(DateTime, default= datetime.now)
 
     def __init__(self, temperatura: float, umidita: int):
         self.temperatura = temperatura
         self.umidita = umidita
-        #self.statoMotore = statoMotore
 
     def __repr__(self):
         return f"<Misure: N:{self.id}, temp:{self.temperatura}, umidita:{self.umidita}, ts:{self.timestamp}>"
 
-#metodo che restituisce se necessario i dati sotto dizionario, utile per formati json.
+    #metodo che restituisce se necessario i dati sotto dizionario, utile per formati json.
     def in_dizionario(self):
         return {
             "id":self.id,
