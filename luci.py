@@ -28,7 +28,7 @@ class Luci():
             self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
             self.pin_pwm.start(0)
         except RuntimeError:
-            # Caso limite: se Flask si è riavviato male e il PWM risulta ancora attivo, lo sovrascrivo in sicurezza
+            # Se Flask si è riavviato male e il PWM risulta ancora attivo, lo sovrascrivo in sicurezza.
             self.pin_pwm = GPIO.PWM(self.PIN, self.PWM_FREQ)
             self.pin_pwm.start(0)
 
@@ -37,7 +37,7 @@ class Luci():
         self.pin_pwm.ChangeDutyCycle(l)
 
     def spento(self):
-        # Usiamo setup_gpio() anche qui per sicurezza, se il server viene avviato con luci spente
+        # Uso setup_gpio() anche qui per sicurezza, se il server viene avviato con luci spente
         self.setup_gpio()
         if self.pin_pwm:
             self.pin_pwm.ChangeDutyCycle(0)
