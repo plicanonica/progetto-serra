@@ -22,7 +22,7 @@ class Motore():
         except ValueError:
             pass # Se è già impostata, ignora l'errore
 
-        # Configura i pin ignorando temporaneamente i warning di occupazione passata
+        # Configuro i pin ignorando temporaneamente i warning di occupazione passata
         GPIO.setwarnings(False)
         GPIO.setup(self.ENA, GPIO.OUT)
         GPIO.setup(self.IN1, GPIO.OUT)
