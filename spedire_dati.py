@@ -1,6 +1,5 @@
 #script che deve girare separatamente per mandare temp e hum sia allo schermo che all'applicazione web Flask.
 
-#from dht11 import leggi_dht11
 import time
 import requests
 
@@ -8,11 +7,11 @@ import board
 import adafruit_dht
 from schermo import Oled
 
-# Rimuovo 'from dht11 import leggi_dht11' perché adafruit_dht gestisce già tutto
+
 #creo una variabile URL contenente il percorso della web app a cui vengono spediti i dati di hum e temp.
 URL = "http://192.168.1.145:5000/letture"
 #definisco timer di lettura dht11, invio dati e rinnovo del display oled.
-timer_invio = 7200
+timer_invio = 1800
 # Inizializzo il sensore DHT11 sul pin D26
 dht = adafruit_dht.DHT11(board.D26)
 #inizializzo lo schermo: faccio un'istanza alla classe Oled (dunque creo un oggetto 'schermo')
